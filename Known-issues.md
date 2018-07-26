@@ -15,3 +15,18 @@ module load tensorrt
 
 Of course if you want to use specific versions of the different libraries you have to specify this.
 
+## Slurm does not seem to work, when I run `squeue` or any other slurm command it does not respond and says it can not connect
+
+Sometimes Slurm decides that it is a bit tired, which is logical being a job manager is a hard job. 
+Please ask an administrator to issue the following command:
+
+`sudo slurmctld` 
+
+this gives a nice coffee to slurm and slurm will be happy to start again.
+
+In order to diagnose the problem it is also request that the administrator runs the following command:
+
+`sudo cat /var/log/slurm-llnl/slurmctld.log`
+
+and posts the output as an issue.
+
