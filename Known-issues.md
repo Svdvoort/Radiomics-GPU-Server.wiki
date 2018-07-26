@@ -6,13 +6,12 @@ This is a known bug with tensorflow and python 3.7.0, at the moment tensorflow d
 
 Before running python with tensorflow you need to load all the required NVidia libraries:
 
-`module load cuda`
-
-`module load cudnn`
-
-`module load nccl`
-
-`module load tensorrt`
+```
+module load cuda
+module load cudnn
+module load nccl
+module load tensorrt
+```
 
 Of course if you want to use specific versions of the different libraries you have to specify this.
 
