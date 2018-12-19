@@ -30,3 +30,19 @@ In order to diagnose the problem it is also request that the administrator runs 
 
 and posts the output as an issue.
 
+## One of the nodes says it's down?
+
+The controller node for some reason sometimes says it's down with: 
+
+`Reason=NO NETWORK ADDRESS FOUND`
+
+It's unclear why exactly this happens. 
+
+This is the way to solve it (from https://wiki.fysik.dtu.dk/niflheim/SLURM), run as sudo: 
+
+`scontrol update nodename=$NODENAME state=down reason="undraining"`
+`scontrol update nodename=$NODENAME state=resume`
+
+
+
+
