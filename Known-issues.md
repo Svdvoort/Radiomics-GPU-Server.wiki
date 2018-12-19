@@ -41,6 +41,7 @@ It's unclear why exactly this happens.
 This is the way to solve it (from https://wiki.fysik.dtu.dk/niflheim/SLURM), run as sudo: 
 
 `scontrol update nodename=$NODENAME state=down reason="undraining"`
+
 `scontrol update nodename=$NODENAME state=resume`
 
 
