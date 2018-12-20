@@ -1,4 +1,4 @@
-The system does not work with queues, everything is divided into one single queue.
+The system does not work with partitions (like most SLURM systems).
 Instead, you can specify what kind of GPUs you want in your script and you will be assigned those.
 An example script can be found [here](https://github.com/Svdvoort/Radiomics-GPU-Server/blob/master/Examples/SLURM_script.sh).
 
