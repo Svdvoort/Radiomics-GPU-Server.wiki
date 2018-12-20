@@ -1,6 +1,7 @@
 The system does not work with partitions (like most SLURM systems).
 Instead, you can specify what kind of GPUs you want in your script and you will be assigned those.
 An example script can be found [here](https://github.com/Svdvoort/Radiomics-GPU-Server/blob/master/Examples/SLURM_script.sh).
+The SLURM script should be placed in your /media/data folder, as only this folder is visible to all nodes.
 
 An explanation of the parameters:
 
