@@ -19,6 +19,11 @@ For all the available types see the table below
 
 `-t=`: This determine the maximum time your job is allowed to run. Please set it to some reasonable number so your job doesn't keep running when there is a bug.
 
+`-o` and `-e` flag define a file in which stdout and stderr will be written.
+It is important that the folder in which the file is specified already exists. 
+Furthermore, this folder must be writable by all to ensure that SLURM can write the files.
+This can be done by running `chmod -R 777 /path/to/folder` 
+
 `MY_TMP_DIR` is defined in the script, this is the temporary directory for your job, where you get some space on the SSD. You can copy files here before you start your actual computation, for example using `cp /media/data/svdvoort/Data/* ${MY_TMP_DIR}`. The directory will be deleted after the job finishes, so please make sure you copy all your results from the folder back to the data drive.
 
 ## gres options
