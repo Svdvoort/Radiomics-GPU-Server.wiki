@@ -32,7 +32,7 @@ and posts the output as an issue.
 
 ## One of the nodes says it's down?
 
-The controller node for some reason sometimes says it's down with: 
+The controller node for some reason sometimes says it's down when running `scontrol show nodes` with: 
 
 `Reason=NO NETWORK ADDRESS FOUND`
 
