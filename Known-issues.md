@@ -44,6 +44,10 @@ This is the way to solve it (from https://wiki.fysik.dtu.dk/niflheim/SLURM), run
 
 `scontrol update nodename=$NODENAME state=resume`
 
+## Even after doing the above it still stays down?
 
+Sometimes on a reboot the nvidia driver is not recognized anymore, because the nvidia driver is linked to the current kernel version.
+
+This is resolved by reinstalling cuda (which reinstalls the drivers). After this on all node `sudo slurmd` needs to be ran to reinitialize the slurm deamon. Then the steps under the previous section can be followed.
 
 
