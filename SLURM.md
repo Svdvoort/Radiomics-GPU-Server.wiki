@@ -37,3 +37,4 @@ If you don't care which GPU you actually get you can always do `--gres=gpu:1`, a
 | GTX     | GTX GeForce 1080Ti | 2      |
 | Quadro  | Quadro P6000       | 1      |
 | TitanXP | GeForce TitanXP    | 1      |
+| TitanV  | GeForce TitanV     | 2      |
