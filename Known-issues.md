@@ -50,4 +50,6 @@ Sometimes on a reboot the nvidia driver is not recognized anymore, because the n
 
 This is resolved by reinstalling cuda (which reinstalls the drivers). After this on all node `sudo slurmd` needs to be ran to reinitialize the slurm deamon. Then the steps under the previous section can be followed.
 
+## When a job is run on a node other than the main node no output files are produced?
 
+The `/media/data` folder is not mounted to the other nodes. Edit fstab: `sudo /etc/fstab` and update the IP address there, then reboot the machine and make sure the folder is now mounted. Then perform the above steps to drain the node (scontrol).
