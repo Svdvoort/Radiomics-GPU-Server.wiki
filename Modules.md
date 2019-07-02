@@ -27,6 +27,7 @@ To make the use of tensorflow as easy as possible, without having to mess with d
 For example one could do:
 
 `module load python/3.6.7`
+
 `module load tensorflow/1.12.0`
 
 After this one can start python and run `import tensorflow` and it will be instantly available. 
