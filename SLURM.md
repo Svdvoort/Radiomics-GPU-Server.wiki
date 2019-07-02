@@ -10,7 +10,6 @@ This prevents resources from being allocated twice, which will cause problems if
 
 You can submit a script to SLURM using the `sbatch` command. This requires you to first make a script.
 An example script can be found [here](https://github.com/Svdvoort/Radiomics-GPU-Server/blob/master/Examples/SLURM_script.sh).
-The SLURM script should be placed in your /media/data folder, as only this folder is visible to all nodes.
 
 An explanation of the parameters:
 
@@ -47,3 +46,12 @@ If you don't care which GPU you actually get you can always do `--gres=gpu:1`, a
 | Quadro  | Quadro P6000       | 1      |
 | TitanXP | GeForce TitanXP    | 1      |
 | TitanV  | GeForce TitanV     | 2      |
+
+
+### Submitting your script
+
+Now that you have your script you can run it using `sbatch <script_name>`. It will then show up once you use squeue. 
+
+If you still have questions, please [check out the FAQ](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/Frequently-Asked-Questions) or (if you're an administrator) list of [known issues](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/Known-issues). 
+
+If you can still not resolve your issue, ask your question in the slack! 
