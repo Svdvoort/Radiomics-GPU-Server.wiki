@@ -4,7 +4,7 @@ The queuing system that is being used on the system is 'SLURM'.
 
 A good overview of SLURM can be [found here](https://curc.readthedocs.io/en/latest/running-jobs/running-apps-with-jobs.html). Also check out the sub categories for additional SLURM commands.
 
-**Please note that it is very important to always submit your jobs through SLURM, and never run them from the command line! Also do not run interactive jobs! **
+**Please note that it is very important to always submit your jobs through SLURM, and never run them from the command line! Also do not run interactive jobs!**
 
 This prevents resources from being allocated twice, which will cause problems if someone is already using a GPU to perform calculations.
 
