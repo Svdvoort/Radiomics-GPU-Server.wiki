@@ -27,5 +27,5 @@ If you are on windows, you can using [PuTTY](https://www.chiark.greenend.org.uk/
 
 Now that you are logged in to the cluster, a good next step is to join our channel on slack: #gpucluster. If you are not yet part of the BIGR slack, please ask your supervisor. On this slack channel you can ask questions if you have them, and we will announce updates to the system. 
 
-The next part of this tutorial will guide you about data management on the cluster. 
+[The next part of this tutorial](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/Data-storage) will guide you about data management on the cluster. 
 
