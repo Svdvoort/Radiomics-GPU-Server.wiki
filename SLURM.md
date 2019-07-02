@@ -1,5 +1,14 @@
-The system does not work with partitions (like most SLURM systems).
-Instead, you can specify what kind of GPUs you want in your script and you will be assigned those.
+To manage multiple users trying to use the resources on the cluster, and to make a fair system the cluster makes use of a queuing system. This manages the resources so that only one person uses them as a time, and assigns resources on a first-come-first-serve basis. 
+
+The queuing system that is being used on the system is 'SLURM'.
+
+A good overview of SLURM can be [found here](https://curc.readthedocs.io/en/latest/running-jobs/running-apps-with-jobs.html). Also check out the sub categories for additional SLURM commands.
+
+**Please note that it is very important to always submit your jobs through SLURM, and never run them from the command line! Also do not run interactive jobs! **
+
+This prevents resources from being allocated twice, which will cause problems if someone is already using a GPU to perform calculations.
+
+You can submit a script to SLURM using the `sbatch` command. This requires you to first make a script.
 An example script can be found [here](https://github.com/Svdvoort/Radiomics-GPU-Server/blob/master/Examples/SLURM_script.sh).
 The SLURM script should be placed in your /media/data folder, as only this folder is visible to all nodes.
 
