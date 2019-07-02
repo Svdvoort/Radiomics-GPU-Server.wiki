@@ -52,6 +52,8 @@ If you don't care which GPU you actually get you can always do `--gres=gpu:1`, a
 
 Now that you have your script you can run it using `sbatch <script_name>`. It will then show up once you use squeue. 
 
+This completes the tutorial.
+
 If you still have questions, please [check out the FAQ](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/Frequently-Asked-Questions) or (if you're an administrator) list of [known issues](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/Known-issues). 
 
-If you can still not resolve your issue, ask your question in the slack! 
+If you can still not resolve your issue, ask your question in the slack! Suggestions for the improvement of this wiki are also always welcome.
