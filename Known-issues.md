@@ -1,3 +1,38 @@
+## The system went down/rebooted and now nothing works anymore!
+
+Step 1: calm down, it's all going to be alright.
+
+Below is some more information about how to fix certain issues, but the steps described in this section should get you through most of it.
+
+Step 1: run `nvidia-smi`
+
+Do you see a nice output detailing the GPUs? Good
+If not, reinstall cuda using the Install_cuda.sh script in Install_modules. 
+After running the install cuda script, run `nvidia-smi` again to make sure that everything is working now.
+(Do this on each node)
+
+Step 2: run `sudo slurmd` on each node
+You can verify whether this worked by looking at `/etc/log/slurmd.log`
+If it gives some errors about the nvidia gres type not being able to be found: you didnt follow step 1 correctly. Run `nvidia-smi` on all nodes again
+
+Step 3: Reset the nodes. 
+
+Run: 
+
+`scontrol update nodename=$NODENAME state=down reason="undraining"`
+
+`scontrol update nodename=$NODENAME state=resume`
+
+For all the nodes (replacing $NODENAME)
+
+Step 4:
+
+In case the above steps did not solve the issue, have a look at `/etc/log/slurmd.log` (on all the different nodes) and `/var/log/slurm-llnl/slurmctld.log` on the main node.
+
+Also make sure the /media/data disk is mounted, see the last point. 
+
+Otherwise it's likely that the IP addresses of the machines have changed.
+
 ## I try to use python3.7.0 with tensorflow, but when I import tensorflow it gives a SyntaxError?
 
 This is a known bug with tensorflow and python 3.7.0, at the moment tensorflow does not work with Python 3.7.0. Please try Python 3.6.6
