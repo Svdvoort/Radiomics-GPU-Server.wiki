@@ -1,6 +1,6 @@
 ## The system went down/rebooted and now nothing works anymore!
 
-Step 1: calm down, it's all going to be alright.
+Step 0: calm down, it's all going to be alright.
 
 Below is some more information about how to fix certain issues, but the steps described in this section should get you through most of it.
 
