@@ -21,3 +21,7 @@ module load tensorrt
 ```
 
 Of course if you want to use specific versions of the different libraries you have to specify this.
+
+## I do not manage to create a virtual environment?
+
+Make sure you loaded a python module (`module load python/<version>`) before attempting to create a virtual environment.
