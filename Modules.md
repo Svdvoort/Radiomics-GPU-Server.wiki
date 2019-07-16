@@ -18,7 +18,7 @@ A few basic commands are:
 
 ## Python
 
-Installing python packages always requires a virtual environment (as this is best practice anyway, it is enforced on the cluster). A good tutorial on virtual environments [can be found here](https://realpython.com/python-virtual-environments-a-primer/), if you are not familiar with them.
+Installing python packages always requires a virtual environment (as this is best practice anyway, it is enforced on the cluster). A good tutorial on virtual environments [can be found here](https://realpython.com/python-virtual-environments-a-primer/), if you are not familiar with them. Make sure that you have loaded a python version before you try to create a virtual environment.
 
 ## Python and tensorflow
 
