@@ -12,7 +12,7 @@ After running the install cuda script, run `nvidia-smi` again to make sure that 
 (Do this on each node)
 
 Step 2: run `sudo slurmd` on each node
-You can verify whether this worked by looking at `/etc/log/slurmd.log`
+You can verify whether this worked by looking at `/var/log/slurmd.log`
 If it gives some errors about the nvidia gres type not being able to be found: you didnt follow step 1 correctly. Run `nvidia-smi` on all nodes again
 
 Step 3: Reset the nodes. 
