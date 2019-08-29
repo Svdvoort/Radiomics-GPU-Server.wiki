@@ -19,15 +19,15 @@ Step 3: Reset the nodes.
 
 Run: 
 
-`scontrol update nodename=$NODENAME state=down reason="undraining"`
+`sudo scontrol update nodename=$NODENAME state=down reason="undraining"`
 
-`scontrol update nodename=$NODENAME state=resume`
+`sudo scontrol update nodename=$NODENAME state=resume`
 
 For all the nodes (replacing $NODENAME)
 
 Step 4:
 
-In case the above steps did not solve the issue, have a look at `/etc/log/slurmd.log` (on all the different nodes) and `/var/log/slurm-llnl/slurmctld.log` on the main node.
+In case the above steps did not solve the issue, have a look at `/var/log/slurmd.log` (on all the different nodes) and `/var/log/slurm-llnl/slurmctld.log` on the main node.
 
 Also make sure the /media/data disk is mounted, see the last point. 
 
