@@ -18,7 +18,14 @@ A few basic commands are:
 
 ## Python
 
-Installing python packages always requires a virtual environment (as this is best practice anyway, it is enforced on the cluster). A good tutorial on virtual environments [can be found here](https://realpython.com/python-virtual-environments-a-primer/), if you are not familiar with them. Make sure that you have loaded a python version before you try to create a virtual environment.
+Installing python packages always requires a virtual environment (as this is best practice anyway, it is enforced on the cluster). A good tutorial on virtual environments [can be found here](https://realpython.com/python-virtual-environments-a-primer/), if you are not familiar with them. You do not need to follow the steps to install the virtualenv using pip, only to create a virtual environment.  Make sure that you have loaded a python version before you try to create a virtual environment.
+
+In essence it comes down to this (in python 3):
+
+`module load python/3.7.4`
+`python3 -m venv env` 
+
+This will create a virtual environment 'env' in your current directory.
 
 ## Python and tensorflow
 
