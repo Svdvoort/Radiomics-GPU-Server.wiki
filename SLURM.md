@@ -47,6 +47,17 @@ If you don't care which GPU you actually get you can always do `--gres=gpu:1`, a
 | TitanXP | GeForce TitanXP    | 1      |
 | TitanV  | GeForce TitanV     | 2      |
 
+### Mounting the BIGR cluster to use in your script
+
+At the start of your script, add (after the SLURM specifications):
+
+`sshfs -o IdentityFile=/media/data/<GPU_username>/.ssh/id_rsa -oStrictHostKeyChecking=no <BIGR_username>@bigr-app001:/home/<BIGR_username> /media/data/<GPU_username>/bigr_mount`
+
+at the end of your script:
+
+`fusermount -u /media/data/<GPU_username>/bigr_mount`
+
+Replacing <GPU_username> with your username on the GPU cluster and <BIGR_username> with your username on the bigr cluster.
 
 ### Submitting your script
 
