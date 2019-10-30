@@ -1,13 +1,42 @@
-Once you log in to the cluster, by default you will placed in your 'home' directory. You can check this by running the `pwd` command, this will output your current directory. It will probably say /home/<username>.
+Once you log in to the cluster, by default you will placed in your 'home' directory. You can check this by running the `pwd` command, this will output your current directory. It will probably say /media/data/<username>.
 
-This home folder is not intended to be used, or for any data to be put there. Your home-folder is located on the SSD of the cluster, which is reserved for data needed during computation time only, as the size is very limited (we will learn later how to move the data when required). **Therefore, please do not use this folder and do not put any data there!**
-Apart from it causing problems because of the size, your scripts will also fail, as this path is not recognized by the other nodes.
+This is just a small personal folder for you, however for your data storage we recommend that you mount your folder from the bigr cluster and save your data there. You can then copy the data from there as needed.
 
-There is a specific location available for everybody to put their data and code: `/media/data/<username>`. Please put all your data there. This location is also readable and writable by all nodes on the cluster, and so can be easily used in all scripts. 
+Before mounting the BIGR cluster, we need to generate ssh keys and push these to the BIGR cluster to allow for log-in without password.
 
-Every user is limited to 100GB of storage. By running `quota`, you can see what your limit is, and how much you have used. 'blocks' is what you're currently using, 'quota limit', is what you're allowed to use, and 'grace', specifies a slightly higher grace limit within which you can stay for 30 days. If you have problems copying or creating files, please check whether you are not exceeding your quota! 
+Run the following command:
 
-All folders in /media/data are readable by everyone, so that other users can also access your data/code for later use. 
-However only you have write access to your folder. 
+`ssh-keygen -t rsa`
+
+Press enter to click through the different questions, a key has now been generated.
+
+We now want to push this ssh id to the bigr cluster, we can do this using:
+
+`ssh-copy-id -i ~/.ssh/id_rsa <user_name>@bigr-app001`
+
+Where <user_name> should be replaced by your username on the bigr cluster (so not your username on the GPU cluster!)
+Enter your password for the bigr cluster and the ssh keys will be copied.
+
+You can now try whether everything worked by doing:
+
+`ssh <user_name>@bigr-app001`
+
+This should log you in to the bigr cluster without prompting you for your password.
+If this worked your ssh keys are set up and it is time to mount the bigr cluster storage
+
+The first thing we need to do is to create a folder which will be used as the mount point on the BIGR cluster.
+This should be done on your /media/data folder, for example:
+
+`mkdir /media/data/<username>/bigr_mount`
+
+We can now mount the bigr cluster under this newly created folder:
+
+`sshfs -o IdentityFile=~/.ssh/id_rsa <username>@bigr-app001:/home/<username> /media/data/<username_GPU>/bigr_mount`
+
+where <username> is your username on the bigr cluster and <username_GPU> is your username on the GPU cluster.
+You can check out whether everything worked by cd'ing to /media/data/<username_GPU>/bigr_mount, which should display the files in your bigr cluster home folder.
+
+The mount will stay between log-in sessions of the cluster, but will be lost if one of the nodes has been rebooted. 
+In that case, only the sshfs command has to be rerun, and the mount will be available again.
 
 [The next part of the tutorial](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/Modules) will learn you about modules, which will allow you to use different programs on the cluster.
