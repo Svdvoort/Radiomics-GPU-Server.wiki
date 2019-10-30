@@ -1,4 +1,4 @@
-Once you log in to the cluster, by default you will placed in your 'home' directory. You can check this by running the `pwd` command, this will output your current directory. It will probably say /media/data/<username>.
+Once you log in to the cluster, by default you will placed in your 'home' directory. You can check this by running the `pwd` command, this will output your current directory. It will probably say /media/data/<GPU_username>.
 
 This is just a small personal folder for you, however for your data storage we recommend that you mount your folder from the bigr cluster and save your data there. You can then copy the data from there as needed.
 
@@ -8,18 +8,23 @@ Run the following command:
 
 `ssh-keygen -t rsa`
 
+In the first questions, when it asks where to store the key, enter the following:
+
+/media/data/<GPU_username>/.ssh/id_rsa
+
+Where <GPU_username> is replaced with your username on the GPU cluster.
 Press enter to click through the different questions, a key has now been generated.
 
 We now want to push this ssh id to the bigr cluster, we can do this using:
 
-`ssh-copy-id -i ~/.ssh/id_rsa <user_name>@bigr-app001`
+`ssh-copy-id -i /media/data/<GPU_username>/.ssh/id_rsa <BIGR_username>@bigr-app001`
 
-Where <user_name> should be replaced by your username on the bigr cluster (so not your username on the GPU cluster!)
+Where <BIGR_user_name> should be replaced by your username on the bigr cluster (so not your username on the GPU cluster!)
 Enter your password for the bigr cluster and the ssh keys will be copied.
 
 You can now try whether everything worked by doing:
 
-`ssh <user_name>@bigr-app001`
+`ssh -i /media/data/<GPU_username>/.ssh/id_rsa <BIGR_username>@bigr-app001`
 
 This should log you in to the bigr cluster without prompting you for your password.
 If this worked your ssh keys are set up and it is time to mount the bigr cluster storage
@@ -27,13 +32,13 @@ If this worked your ssh keys are set up and it is time to mount the bigr cluster
 The first thing we need to do is to create a folder which will be used as the mount point on the BIGR cluster.
 This should be done on your /media/data folder, for example:
 
-`mkdir /media/data/<username>/bigr_mount`
+`mkdir /media/data/<GPU_username>/bigr_mount`
 
 We can now mount the bigr cluster under this newly created folder:
 
-`sshfs -o IdentityFile=~/.ssh/id_rsa <username>@bigr-app001:/home/<username> /media/data/<username_GPU>/bigr_mount`
+`sshfs -o IdentityFile=~/.ssh/id_rsa <BIGR_username>@bigr-app001:/home/<BIGR_username> /media/data/<GPU_username>/bigr_mount`
 
-where <username> is your username on the bigr cluster and <username_GPU> is your username on the GPU cluster.
+where <BIGR_username> is your username on the bigr cluster and <GPU_username> is your username on the GPU cluster.
 You can check out whether everything worked by cd'ing to /media/data/<username_GPU>/bigr_mount, which should display the files in your bigr cluster home folder.
 
 The mount will stay between log-in sessions of the cluster, but will be lost if one of the nodes has been rebooted. 
