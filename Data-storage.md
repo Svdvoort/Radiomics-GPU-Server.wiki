@@ -41,7 +41,10 @@ We can now mount the bigr cluster under this newly created folder:
 where <BIGR_username> is your username on the bigr cluster and <GPU_username> is your username on the GPU cluster.
 You can check out whether everything worked by cd'ing to /media/data/<username_GPU>/bigr_mount, which should display the files in your bigr cluster home folder.
 
-The mount will stay between log-in sessions of the cluster, but will be lost if one of the nodes has been rebooted. 
-In that case, only the sshfs command has to be rerun, and the mount will be available again.
+Once all of this work, unmount the folder using:
+
+`fusermount -u /media/data/<GPU_username>/bigr_mount`, to free it up for use in your jobs.
+
+Please see the [SLURM section](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/SLURM) on how to use the mount for your jobs
 
 [The next part of the tutorial](https://github.com/Svdvoort/Radiomics-GPU-Server/wiki/Modules) will learn you about modules, which will allow you to use different programs on the cluster.
