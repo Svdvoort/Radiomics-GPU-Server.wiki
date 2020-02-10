@@ -17,6 +17,8 @@ An explanation of the parameters:
 
 `--mem=`: Defines the amount of RAM memory you get. Best to leave it default at 14G, so others can share the same node. Raise if you really need more.
 
+`-p=`: This defines the queue to which to submit your job, either GPU or GPU_short. By default (if this is unspecified) it will be submitted to GPU. Job submitted to GPU_short can run a maximum of 8 hours, make sure you specify your time correctly (see below). This also means that the GPU_short queue will resolve faster, however if your job runs longer than 8 hours it will get killed.
+
 `--gres=`: This is the most important parameter which determines what node/GPU you get (if you left `ntask` and `mem` on default). It works as follows:
 
 gpu:1 gives you 1 GPU, you don't care about the type
@@ -40,12 +42,12 @@ The options for the gres options are displayed in the table below.
 If you want 2 GPUs, it is always a good plan to define them explicitly, e.g.: `--gres=gpu:GTX:2`. Otherwise your computation could be spread over multiple nodes, which would cause errors.
 If you don't care which GPU you actually get you can always do `--gres=gpu:1`, and you will just get a GPU as soon as one is available.
 
-| Name    | GPU                | Amount |
-|---------|--------------------|--------|
-| GTX     | GTX GeForce 1080Ti | 2      |
-| Quadro  | Quadro P6000       | 1      |
-| TitanXP | GeForce TitanXP    | 1      |
-| TitanV  | GeForce TitanV     | 2      |
+| Name    | GPU                | Amount | Notes |
+|---------|--------------------|--------|-------|
+| GTX     | GTX GeForce 1080Ti | 2      | Only GPU_short queue|
+| Quadro  | Quadro P6000       | 1      ||
+| TitanXP | GeForce TitanXP    | 1      ||
+| TitanV  | GeForce TitanV     | 2      ||
 
 ### Mounting the BIGR cluster to use in your script
 
