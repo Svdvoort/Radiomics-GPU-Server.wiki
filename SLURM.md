@@ -45,7 +45,6 @@ If you don't care which GPU you actually get you can always do `--gres=gpu:1`, a
 | Name    | GPU                | Amount | Notes |
 |---------|--------------------|--------|-------|
 | GTX     | GTX GeForce 1080Ti | 2      | Only GPU_short queue|
-| Quadro  | Quadro P6000       | 1      ||
 | TitanXP | GeForce TitanXP    | 1      ||
 | TitanV  | GeForce TitanV     | 2      ||
 
@@ -55,7 +54,7 @@ There are 3 partitions (queues) available on the system: GPU, GPU_short, GPU_tes
 
 | Partition Name  | Max Time   | GPUs available        | Notes |
 |---------        |------------|--------               |-------|
-| GPU             | Unlimited  |Quadro, TitanXP, TitanV| |
+| GPU             | Unlimited  |TitanXP, TitanV| |
 | GPU_short       | 8 hours    |All                    ||
 | GPU_test        | 20 minutes |All                    |Jobs in this queue will take priority over any other jobs that are currently queued|
 
